@@ -1,14 +1,14 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>زيتون · قائمة الطعام</title>
-<meta name="description" content="قائمة طعام رقمية — نموذج تجريبي من محمد عزوز.">
+<title>Zaytoun Kitchen · Menu</title>
+<meta name="description" content="A digital menu for a restaurant — a demo page by Muhammed Azzouz.">
 <meta name="theme-color" content="#f6f1e8">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <style>
   :root{
     --paper:#f6f1e8;
@@ -22,7 +22,7 @@
     --olive:#3f5a46;
     --gold:#b08a4a;
     --shadow:0 1px 2px rgba(26,26,23,.04), 0 10px 30px -18px rgba(26,26,23,.35);
-    --radius:18px;
+    --radius:16px;
     --pad:clamp(16px, 4vw, 28px);
   }
   *{box-sizing:border-box}
@@ -30,7 +30,7 @@
   body{
     background:var(--paper);
     color:var(--ink);
-    font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
     font-weight:400;
     line-height:1.65;
     -webkit-font-smoothing:antialiased;
@@ -54,39 +54,38 @@
   .brand{display:flex;align-items:center;gap:12px;min-width:0}
   .mark{width:38px;height:38px;flex:0 0 auto;color:var(--olive)}
   .brand h1{
-    font-family:"Amiri",serif;font-weight:700;font-size:clamp(22px,4.6vw,28px);
-    margin:0;letter-spacing:.2px;line-height:1.1;
+    font-family:"Playfair Display",serif;font-weight:600;font-size:clamp(21px,4.2vw,27px);
+    margin:0;letter-spacing:.01em;line-height:1.1;
   }
   .brand p{
-    margin:2px 0 0;font-family:"Playfair Display",serif;font-size:11px;
-    letter-spacing:.22em;text-transform:uppercase;color:var(--muted);
+    margin:3px 0 0;font-family:"Inter",sans-serif;font-size:10.5px;font-weight:500;
+    letter-spacing:.24em;text-transform:uppercase;color:var(--muted);
   }
   .top-note{
-    display:none;font-size:12.5px;color:var(--muted);text-align:left;
+    display:none;font-size:12.5px;color:var(--muted);text-align:right;line-height:1.5;
     border-inline-start:1px solid var(--line-strong);padding-inline-start:16px;
   }
   .top-note b{display:block;color:var(--ink-soft);font-weight:500;letter-spacing:.02em}
-
   @media (min-width:760px){ .top-note{display:block} }
 
   /* ---------- intro ---------- */
   .intro{padding-block:clamp(14px,3.4vw,36px) clamp(8px,2vw,20px)}
   .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:"Playfair Display",serif;font-size:11px;letter-spacing:.24em;
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:"Inter",sans-serif;font-size:10.5px;font-weight:500;letter-spacing:.26em;
     text-transform:uppercase;color:var(--gold);margin:0 0 10px;
   }
-  .eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.55}
+  .eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.6}
   .intro h2{
-    font-family:"Amiri",serif;font-weight:700;margin:0;
-    font-size:clamp(23px,5.8vw,40px);line-height:1.22;letter-spacing:.2px;
+    font-family:"Playfair Display",serif;font-weight:600;margin:0;
+    font-size:clamp(24px,5.6vw,42px);line-height:1.16;letter-spacing:-.01em;
   }
-  .intro p{margin:8px 0 0;color:var(--muted);max-width:56ch;font-size:clamp(13.5px,3.2vw,16px)}
+  .intro p{margin:8px 0 0;color:var(--muted);max-width:58ch;font-size:clamp(13.5px,3.2vw,16px)}
 
   /* ---------- controls ---------- */
   .controls{
     position:sticky;top:0;z-index:20;
-    background:rgba(246,241,232,.92);
+    background:rgba(246,241,232,.93);
     backdrop-filter:saturate(140%) blur(10px);
     border-bottom:1px solid var(--line);
     padding-block:10px 8px;
@@ -94,30 +93,23 @@
   .search{position:relative;display:flex;align-items:center}
   .search svg{position:absolute;inset-inline-start:14px;width:18px;height:18px;color:var(--muted);pointer-events:none}
   .search input{
-    width:100%;appearance:none;border:1px solid var(--line-strong);
-    background:var(--card);border-radius:999px;
-    padding:12px 44px 12px 44px;font-size:15px;color:var(--ink);
+    width:100%;border:1px solid var(--line-strong);background:var(--card);
+    border-radius:999px;padding:12px 44px 12px 44px;font-size:15px;color:var(--ink);
     outline:none;transition:border-color .18s, box-shadow .18s;
   }
-  .search input::placeholder{color:#9b9284}
-  .search input:focus-visible{border-color:var(--olive);box-shadow:0 0 0 3px rgba(63,90,70,.16)}
-  .search .clear{
-    position:absolute;inset-inline-end:8px;width:30px;height:30px;border:0;border-radius:50%;
-    background:transparent;color:var(--muted);cursor:pointer;display:none;align-items:center;justify-content:center;
-  }
-  .search .clear.show{display:flex}
-  .search .clear:hover{background:rgba(26,26,23,.06);color:var(--ink)}
-
+  .search input::placeholder{color:#9c9384}
+  .search input:focus{border-color:var(--olive);box-shadow:0 0 0 3px rgba(63,90,70,.14)}
   .chips{
     display:flex;gap:8px;margin-top:10px;overflow-x:auto;padding-bottom:4px;
-    scrollbar-width:none;-ms-overflow-style:none;
+    scrollbar-width:none;-webkit-overflow-scrolling:touch;
   }
   .chips::-webkit-scrollbar{display:none}
   .chip{
-    flex:0 0 auto;border:1px solid var(--line-strong);background:transparent;color:var(--ink-soft);
-    padding:8px 16px;border-radius:999px;font-size:13.5px;cursor:pointer;white-space:nowrap;
-    transition:background .18s, color .18s, border-color .18s, transform .18s;
+    border:1px solid var(--line-strong);background:rgba(255,255,255,.55);
+    border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;white-space:nowrap;
+    transition:background .18s, border-color .18s, color .18s;
   }
+  @media (min-width:420px){ .chip{padding:7px 15px;font-size:13px} }
   .chip:hover{border-color:var(--ink-soft)}
   .chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fbf7ee}
   .chip:focus-visible{outline:none;box-shadow:0 0 0 3px rgba(63,90,70,.22)}
@@ -154,38 +146,40 @@
   .art .rule,.art .sect{display:none}
   @media (min-width:560px){ .art .rule,.art .sect{display:block} }
   .badge{
-    position:absolute;top:6px;inset-inline-start:6px;z-index:2;
-    background:rgba(26,26,23,.82);color:#f7f2e6;font-size:9px;letter-spacing:.03em;
-    padding:2px 7px;border-radius:999px;line-height:1.3;
+    align-self:flex-start;color:var(--gold);font-size:9px;font-weight:500;
+    letter-spacing:.1em;text-transform:uppercase;line-height:1.3;
   }
   @media (min-width:560px){
-    .badge{top:10px;inset-inline-start:10px;font-size:11px;letter-spacing:.05em;
-      padding:5px 10px;backdrop-filter:blur(4px)}
+    .badge{position:absolute;top:10px;inset-inline-start:10px;z-index:2;
+      background:rgba(26,26,23,.82);color:#f7f2e6;font-size:10.5px;letter-spacing:.05em;
+      text-transform:none;padding:4px 9px;border-radius:999px;backdrop-filter:blur(4px)}
   }
   .body{padding:8px 11px 9px;display:flex;flex-direction:column;gap:2px;flex:1}
   @media (min-width:560px){ .body{padding:14px 15px 15px;gap:5px} }
   .title-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-  .dish{font-family:"Amiri",serif;font-size:17.5px;font-weight:700;margin:0;line-height:1.25}
-  @media (min-width:560px){ .dish{font-size:20px} }
-  .latin{display:none;font-family:"Playfair Display",serif;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-  @media (min-width:560px){ .latin{display:block} }
+  .dish{font-family:"Playfair Display",serif;font-size:17px;font-weight:600;margin:0;line-height:1.25;letter-spacing:-.005em}
+  @media (min-width:560px){ .dish{font-size:18.5px} }
+  .note{display:none;font-family:"Inter",sans-serif;font-size:10px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  @media (min-width:560px){ .note{display:block} }
   .price{
-    font-family:"Tajawal",sans-serif;font-weight:700;font-size:15px;color:var(--accent);
-    white-space:nowrap;letter-spacing:.01em;
+    font-family:"Inter",sans-serif;font-weight:600;font-size:13.5px;color:var(--accent);
+    white-space:nowrap;letter-spacing:.01em;font-variant-numeric:tabular-nums;
   }
-  .price span{font-weight:400;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-inline-start:3px}
+  .price span{font-weight:400;font-size:10px;color:var(--muted);letter-spacing:.08em;margin-inline-start:2px}
   .desc{
     margin:0;color:var(--muted);font-size:12px;line-height:1.55;
     display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;
   }
   @media (min-width:560px){
-    .desc{font-size:13px;line-height:1.65;display:block;-webkit-line-clamp:none;overflow:visible}
+    .desc{font-size:12.5px;line-height:1.62;display:block;-webkit-line-clamp:none;overflow:visible}
   }
   .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:4px}
   .tag{
-    font-size:10.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-strong);
+    font-size:9.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+    padding:2px 7px;border-radius:999px;border:1px solid var(--line-strong);
     color:var(--muted);background:rgba(255,255,255,.5);
   }
+  @media (min-width:560px){ .tag{font-size:10px;padding:3px 8px} }
   .tag.veg{border-color:rgba(63,90,70,.35);color:var(--olive)}
   .tag.hot{border-color:rgba(122,46,46,.32);color:var(--accent)}
 
@@ -193,171 +187,172 @@
     grid-column:1/-1;text-align:center;padding:56px 20px;border:1px dashed var(--line-strong);
     border-radius:var(--radius);color:var(--muted);background:rgba(255,255,255,.4);
   }
-  .empty b{display:block;font-family:"Amiri",serif;font-size:20px;color:var(--ink-soft);margin-bottom:6px}
+  .empty b{display:block;font-family:"Playfair Display",serif;font-size:20px;color:var(--ink-soft);margin-bottom:6px}
 
   /* ---------- footer ---------- */
-  .foot{border-top:1px solid var(--line);background:linear-gradient(180deg,transparent,rgba(176,138,74,.06))}
+  .foot{border-top:1px solid var(--line);background:rgba(255,253,248,.6)}
   .foot-inner{
     display:grid;gap:18px;padding-block:clamp(22px,5vw,34px);
   }
-  @media (min-width:720px){ .foot-inner{grid-template-columns:1.2fr 1fr;align-items:start} }
-  .foot h3{font-family:"Amiri",serif;margin:0 0 6px;font-size:17px;font-weight:700}
-  .foot p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
-  .hours{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line-strong);padding-block:7px;font-size:13px}
-  .hours:last-child{border-bottom:0}
-  .hours span:last-child{color:var(--ink-soft)}
+  @media (min-width:720px){ .foot-inner{grid-template-columns:1.1fr 1fr;align-items:start;gap:40px} }
+  .foot h3{
+    font-family:"Playfair Display",serif;font-size:15px;font-weight:600;margin:0 0 8px;
+    letter-spacing:.01em;
+  }
+  .hours{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dotted var(--line-strong);padding-block:6px;font-size:12.5px;color:var(--muted)}
+  .hours:last-of-type{border-bottom:0}
+  .hours span:last-child{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .foot p{margin:0 0 8px;font-size:12.5px;color:var(--muted)}
+  .foot address{font-style:normal;font-size:12.5px;color:var(--ink-soft);line-height:1.7}
   .disclaimer{
     border-top:1px solid var(--line);margin-top:6px;padding-block:16px;
-    font-size:12px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;
+    font-size:11.5px;color:var(--muted);display:flex;gap:10px;align-items:flex-start;
   }
-  .disclaimer svg{width:16px;height:16px;flex:0 0 auto;margin-top:3px;color:var(--gold)}
+  .disclaimer svg{width:15px;height:15px;flex:0 0 auto;margin-top:3px;color:var(--gold)}
   .disclaimer b{color:var(--ink-soft);font-weight:500}
 </style>
 </head>
 <body>
+
 <header class="top">
   <div class="wrap top-inner">
     <div class="brand">
       <svg class="mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
-        <circle cx="20" cy="20" r="18.25" stroke="currentColor" stroke-width="1.1" opacity=".45"/>
-        <path d="M20 9c4.2 3.4 6.2 7 6.2 10.4 0 4-2.8 7-6.2 7s-6.2-3-6.2-7C13.8 16 15.8 12.4 20 9Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
-        <path d="M20 15v11" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".7"/>
-        <path d="M14 31h12" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity=".5"/>
+        <path d="M20 4c5 5.6 8.4 10.2 8.4 14.6C28.4 24 24.6 27.6 20 27.6S11.6 24 11.6 18.6C11.6 14.2 15 9.6 20 4Z" stroke="currentColor" stroke-width="1.4"/>
+        <path d="M20 27.6V36" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M14.6 31.2c2.2 1.4 3.8 1.4 5.4 0 1.6 1.4 3.2 1.4 5.4 0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
       </svg>
       <div>
-        <h1>زيتون</h1>
-        <p>Zaytoun Kitchen</p>
+        <h1>Zaytoun Kitchen</h1>
+        <p>Contemporary Levantine</p>
       </div>
     </div>
     <div class="top-note">
-      <b>مطبخ شرقي معاصر</b>
-      الزمالك، القاهرة · مفتوح يوميًا
+      <b>Zamalek, Cairo</b>
+      Open daily, 12pm — 11pm
     </div>
   </div>
 </header>
 
 <main class="wrap">
   <section class="intro">
-    <p class="eyebrow">قائمة الطعام</p>
-    <h2>أطباق تُطبخ اليوم، بمكوّنات السوق</h2>
-    <p>قائمة قصيرة تتغيّر مع الموسم. اضغط على القسم أو ابحث باسم الطبق.</p>
+    <p class="eyebrow">Menu</p>
+    <h2>Dishes we cook today, from the market</h2>
+    <p>A short list that moves with the season. Pick a section, or search for a dish.</p>
   </section>
 
-  <section class="controls" aria-label="تصفية القائمة">
-    <div class="search">
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
-      <label for="q" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">ابحث في القائمة</label>
-      <input id="q" type="search" inputmode="search" autocomplete="off" placeholder="ابحث عن طبق أو مكوّن…">
-      <button class="clear" id="clear" type="button" aria-label="مسح البحث">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      </button>
+  <section class="controls" aria-label="Filter the menu">
+    <div class="wrap" style="padding-inline:0">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="m16.5 16.5 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        <input id="q" type="search" placeholder="Search a dish or an ingredient…" aria-label="Search the menu" autocomplete="off">
+      </div>
+      <div class="chips" role="group" aria-label="Sections" id="chips"></div>
     </div>
-    <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
   </section>
 
-  <div class="status" aria-live="polite">
+  <div class="status">
     <span id="count"></span>
-    <span>الأسعار بالجنيه المصري</span>
+    <span>Prices in US dollars</span>
   </div>
 
-  <section class="grid" id="grid" aria-label="الأطباق"></section>
+  <section class="grid" id="grid" aria-label="Dishes"></section>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-inner">
     <div>
-      <h3>زيتون</h3>
-      <p>٢٧ شارع البرازيل، الزمالك، القاهرة<br>للاستفسار عن الحجز: ٠١٠ ٠٠٠٠ ٠٠٠٠</p>
-      <div style="margin-top:14px">
-        <div class="hours"><span>السبت — الخميس</span><span>١٢:٠٠ ظهرًا — ١٢:٠٠ منتصف الليل</span></div>
-        <div class="hours"><span>الجمعة</span><span>٢:٠٠ ظهرًا — ١:٠٠ صباحًا</span></div>
-      </div>
+      <h3>The room</h3>
+      <address>
+        12 Nile View Street, Zamalek<br>
+        Cairo, Egypt<br>
+        +20 2 0000 0000
+      </address>
+      <p style="margin-top:12px">Tables of two to eight. The terrace takes walk-ins until 7pm.</p>
     </div>
     <div>
-      <h3>ملاحظات</h3>
-      <p>كل الأطباق تُحضَّر في المطبخ نفسه، لذا يُرجى إخبار الفريق بأي حساسية غذائية قبل الطلب. الأسعار لا تشمل الخدمة.</p>
+      <h3>Hours</h3>
+      <div class="hours"><span>Monday — Thursday</span><span>12pm — 11pm</span></div>
+      <div class="hours"><span>Friday — Saturday</span><span>12pm — 12am</span></div>
+      <div class="hours"><span>Sunday</span><span>1pm — 10pm</span></div>
+      <p style="margin-top:12px">Prices include service. Vegetarian dishes are marked.</p>
     </div>
   </div>
   <div class="wrap">
     <div class="disclaimer">
       <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v5.2M12 16.2v.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-      <span><b>نموذج تجريبي</b> — صفحة قائمة من تصميم <b>محمد عزوز</b>، وليست الموقع الرسمي لأي مطعم. الأسماء والأسعار للعرض فقط.</span>
+      <div><b>A demo page.</b> Zaytoun Kitchen is not a real restaurant — the address, phone number and prices here are placeholders. Built by Muhammed Azzouz.</div>
     </div>
   </div>
 </footer>
+
 <script>
 (function(){
   "use strict";
 
-  var CATS = [
-    {id:"all", name:"الكل"},
-    {id:"starters", name:"مقبلات"},
-    {id:"mains", name:"أطباق رئيسية"},
-    {id:"sweets", name:"حلويات"},
-    {id:"drinks", name:"مشروبات"}
+  var DISHES = [
+    {name:"Hummus with Pine Nuts", note:"Mezze", price:"9", cat:"starters", badge:"Most ordered",
+     desc:"Chickpea purée with tahini and lemon, toasted pine nuts, olive oil.", tags:[["Vegetarian","veg"]]},
+    {name:"Fattoush", note:"Mezze", price:"8", cat:"starters",
+     desc:"Seasonal greens, sumac, mint and crisp pita shards.", tags:[["Vegetarian","veg"]]},
+    {name:"Vine Leaves", note:"Mezze", price:"10", cat:"starters",
+     desc:"Rice and herb stuffed leaves, served chilled with garlic yoghurt.", tags:[]},
+    {name:"Cilantro Potatoes", note:"Mezze", price:"7", cat:"starters",
+     desc:"Fried potato cubes, green coriander, garlic and chilli.", tags:[["Spicy","hot"],["Vegetarian","veg"]]},
+
+    {name:"Charcoal Kebab", note:"From the grill", price:"24", cat:"mains", badge:"Chef's pick",
+     desc:"Minced beef with parsley and onion, grilled over charcoal, vermicelli rice.", tags:[]},
+    {name:"Lemon Chicken", note:"From the grill", price:"19", cat:"mains",
+     desc:"Half a chicken marinated in lemon and thyme, grilled until the skin blisters.", tags:[]},
+    {name:"Baked Sea Bream", note:"From the oven", price:"26", cat:"mains",
+     desc:"Whole bream with lemon and herbs, sayadieh rice.", tags:[]},
+    {name:"Molokhia with Shrimp", note:"From the oven", price:"21", cat:"mains",
+     desc:"Green molokhia with garlic, sautéed shrimp, white rice.", tags:[]},
+    {name:"Vegetable Tagine", note:"From the oven", price:"16", cat:"mains",
+     desc:"Saffron-braised vegetables in a clay tagine, buttered couscous.", tags:[["Vegetarian","veg"]]},
+    {name:"Lamb Shank", note:"Slow cooked", price:"28", cat:"mains",
+     desc:"Seven hours in the oven with onion, cardamom and its own stock.", tags:[]},
+
+    {name:"Pistachio Basbousa", note:"Sweets", price:"8", cat:"sweets",
+     desc:"Semolina cake soaked in orange syrup, crushed pistachio, cream.", tags:[["Vegetarian","veg"]]},
+    {name:"Om Ali", note:"Sweets", price:"9", cat:"sweets", badge:"Most ordered",
+     desc:"Warm pastry, milk and nuts, baked to order and served bubbling.", tags:[["Vegetarian","veg"]]},
+    {name:"Rice Pudding", note:"Sweets", price:"7", cat:"sweets",
+     desc:"Slow-cooked rice, rose water, a dusting of cinnamon.", tags:[["Vegetarian","veg"]]},
+
+    {name:"Mint Lemonade", note:"Drinks", price:"5", cat:"drinks",
+     desc:"Pressed lemon, mint, a little sugar, plenty of ice.", tags:[["Vegetarian","veg"]]},
+    {name:"Hibiscus Iced Tea", note:"Drinks", price:"4", cat:"drinks",
+     desc:"Dried hibiscus steeped cold overnight, served over ice.", tags:[["Vegetarian","veg"]]},
+    {name:"Turkish Coffee", note:"Drinks", price:"4", cat:"drinks",
+     desc:"Ground fine, cooked on sand, served with a glass of water.", tags:[["Vegetarian","veg"]]}
+  ];
+
+  var SECTIONS = [
+    ["all","All"],["starters","Starters"],["mains","Mains"],["sweets","Desserts"],["drinks","Drinks"]
   ];
 
   var TINT = {
     starters:{bg:"#edf0e4", ink:"#3f5a46"},
-    mains:{bg:"#f5e9db", ink:"#7a2e2e"},
-    sweets:{bg:"#f6e7e9", ink:"#8a4b57"},
-    drinks:{bg:"#e8eef1", ink:"#33586b"}
+    mains:{bg:"#f1e7d9", ink:"#7a2e2e"},
+    sweets:{bg:"#f3e8e2", ink:"#8a4a3a"},
+    drinks:{bg:"#e8eef0", ink:"#2f5560"}
   };
+  var SECTION_LATIN = {starters:"STARTERS", mains:"MAINS", sweets:"SWEETS", drinks:"DRINKS"};
 
-  var DISHES = [
-    {cat:"starters", art:"bowl", ar:"حمص بالصنوبر", en:"Hummus, Pine Nuts", price:95, badge:"الأكثر طلبًا",
-     desc:"حمص كريمي بطحينة بلدية، صنوبر محمّص وزيت زيتون بكر.", tags:[["نباتي","veg"]]},
-    {cat:"starters", art:"leaf", ar:"سلطة فتوش", en:"Fattoush", price:110,
-     desc:"خضار موسمية مقطّعة، سوماق، نعناع، ورقائق خبز محمّصة.", tags:[["نباتي","veg"]]},
-    {cat:"starters", art:"leaf", ar:"ورق عنب", en:"Vine Leaves", price:130,
-     desc:"ورق عنب محشي أرز وأعشاب، يُقدَّم باردًا مع زبادي بالثوم.", tags:[]},
-    {cat:"starters", art:"chili", ar:"بطاطس بالكزبرة", en:"Cilantro Potatoes", price:85,
-     desc:"مكعبات بطاطس مقلية، كزبرة خضراء وثوم وفلفل حار.", tags:[["حار","hot"],["نباتي","veg"]]},
-
-    {cat:"mains", art:"kebab", ar:"كباب لحم بلدي", en:"Charcoal Kebab", price:320, badge:"اختيار الشيف",
-     desc:"لحم بقري مفروم بالبقدونس والبصل، على الفحم، مع أرز بالشعرية.", tags:[]},
-    {cat:"mains", art:"drumstick", ar:"فراخ مشوية بالليمون", en:"Lemon Chicken", price:260,
-     desc:"نصف فرخة متبّلة بالليمون والزعتر، تُشوى على الفحم حتى الاحمرار.", tags:[]},
-    {cat:"mains", art:"fish", ar:"سمك دنيس بالفرن", en:"Baked Sea Bream", price:340,
-     desc:"دنيس طازج بالليمون والأعشاب، مع أرز صيادية.", tags:[]},
-    {cat:"mains", art:"bowl", ar:"ملوخية بالجمبري", en:"Molokhia & Shrimp", price:290,
-     desc:"ملوخية خضراء بالثوم، جمبري سوتيه، تُقدَّم مع أرز أبيض.", tags:[]},
-    {cat:"mains", art:"tagine", ar:"طاجن خضار", en:"Vegetable Tagine", price:210,
-     desc:"خضار مشوية في طاجن بالزعفران، مع كسكس بالزبدة.", tags:[["نباتي","veg"]]},
-    {cat:"mains", art:"bowl", ar:"كشري زيتون", en:"Zaytoun Koshari", price:150,
-     desc:"أرز وعدس ومكرونة، صلصة طماطم حارة وبصل مقرمش.", tags:[["حار","hot"],["نباتي","veg"]]},
-
-    {cat:"sweets", art:"cake", ar:"أم علي", en:"Om Ali", price:120,
-     desc:"رقاق باللبن والمكسرات، يُخبز عند الطلب ويُقدَّم ساخنًا.", tags:[["نباتي","veg"]]},
-    {cat:"sweets", art:"cake", ar:"كنافة بالقشطة", en:"Kunafa & Cream", price:130, badge:"اختيار الشيف",
-     desc:"كنافة ناعمة بالقشطة، شربات خفيف وفستق حلبي.", tags:[["نباتي","veg"]]},
-    {cat:"sweets", art:"cup", ar:"مهلبية بالورد", en:"Rose Mahalabia", price:95,
-     desc:"كريمة الحليب بماء الورد، فستق مجروش.", tags:[["نباتي","veg"]]},
-
-    {cat:"drinks", art:"glass", ar:"عصير قصب", en:"Sugarcane", price:45,
-     desc:"يُعصر عند الطلب، مع ليمون طازج.", tags:[["نباتي","veg"]]},
-    {cat:"drinks", art:"cup", ar:"قهوة تركي", en:"Turkish Coffee", price:40,
-     desc:"محضّرة على الرمل، بالهيل، وتُقدَّم مع تمر.", tags:[["نباتي","veg"]]},
-    {cat:"drinks", art:"glass", ar:"كركديه مثلج", en:"Iced Hibiscus", price:50,
-     desc:"كركديه بالليمون والنعناع، يُقدَّم مثلجًا.", tags:[["نباتي","veg"]]}
-  ];
-
+  var state = {q:"", cat:"all"};
   var grid = document.getElementById("grid");
-  var chips = document.getElementById("chips");
   var countEl = document.getElementById("count");
-  var q = document.getElementById("q");
-  var clearBtn = document.getElementById("clear");
-  var state = {cat:"all", query:""};
-
-  var CAT_LATIN = {starters:"STARTERS", mains:"MAINS", sweets:"SWEETS", drinks:"DRINKS"};
+  var chipsEl = document.getElementById("chips");
+  var input = document.getElementById("q");
   var uid = 0;
 
   // No photographs and no pretend photographs: each dish gets a typographic
   // plate built from its own initial, the section it belongs to, and a rule.
-  function art(dish){
-    var tint = TINT[dish.cat];
+  function art(d){
+    var tint = TINT[d.cat];
     var id = "g" + (++uid);
-    var initial = dish.ar.trim().charAt(0);
+    var initial = d.name.trim().charAt(0).toUpperCase();
     return '<div class="art" style="--tint:' + tint.bg + '">' +
       '<svg viewBox="0 0 320 160" preserveAspectRatio="xMidYMid slice" role="img" aria-hidden="true" style="color:' + tint.ink + '">' +
         '<defs>' +
@@ -368,16 +363,16 @@
         '<rect width="320" height="160" fill="' + tint.bg + '"/>' +
         '<rect width="320" height="160" fill="url(#' + id + ')"/>' +
         '<circle cx="262" cy="16" r="62" fill="#ffffff" opacity=".24"/>' +
-        '<text x="160" y="106" text-anchor="middle" font-family="Amiri, serif" font-size="82" ' +
+        '<text x="160" y="106" text-anchor="middle" font-family="Playfair Display, serif" font-size="78" font-weight="600" ' +
           'fill="currentColor" opacity=".14">' + initial + '</text>' +
         '<line class="rule" x1="138" y1="122" x2="182" y2="122" stroke="#b08a4a" stroke-width="1" opacity=".7"/>' +
-        '<text class="sect" x="160" y="143" text-anchor="middle" font-family="Tajawal, sans-serif" font-size="10" ' +
-          'letter-spacing="3.2" fill="currentColor" opacity=".6">' + CAT_LATIN[dish.cat] + '</text>' +
+        '<text class="sect" x="160" y="143" text-anchor="middle" font-family="Inter, sans-serif" font-size="9.5" ' +
+          'letter-spacing="3" fill="currentColor" opacity=".6">' + SECTION_LATIN[d.cat] + '</text>' +
       '</svg>' +
     '</div>';
   }
 
-  function tags(list){
+  function tagList(list){
     if(!list.length) return "";
     return '<div class="tags">' + list.map(function(t){
       return '<span class="tag ' + t[1] + '">' + t[0] + '</span>';
@@ -393,73 +388,67 @@
       '<div class="body">' +
         (d.badge ? '<span class="badge">' + d.badge + '</span>' : '') +
         '<div class="title-row">' +
-          '<h3 class="dish">' + d.ar + '</h3>' +
-          '<span class="price">' + d.price + '<span>ج.م</span></span>' +
+          '<h3 class="dish">' + d.name + '</h3>' +
+          '<span class="price">$' + d.price + '</span>' +
         '</div>' +
-        '<span class="latin">' + d.en + '</span>' +
+        '<span class="note">' + d.note + '</span>' +
         '<p class="desc">' + d.desc + '</p>' +
-        tags(d.tags) +
+        tagList(d.tags) +
       '</div>';
     return el;
   }
 
   function matches(d){
     if(state.cat !== "all" && d.cat !== state.cat) return false;
-    var term = state.query.trim();
-    if(!term) return true;
-    var hay = (d.ar + " " + d.en + " " + d.desc + " " + d.tags.map(function(t){return t[0]}).join(" ")).toLowerCase();
-    return hay.indexOf(term.toLowerCase()) !== -1;
+    if(!state.q) return true;
+    var hay = (d.name + " " + d.desc + " " + d.note + " " + d.tags.map(function(t){return t[0];}).join(" ")).toLowerCase();
+    return hay.indexOf(state.q) !== -1;
+  }
+
+  function plural(n){
+    return n === 1 ? "1 dish" : n + " dishes";
   }
 
   function render(){
-    var shown = DISHES.filter(matches);
+    var list = DISHES.filter(matches);
     grid.innerHTML = "";
-    if(!shown.length){
-      grid.innerHTML = '<div class="empty"><b>لا يوجد طبق بهذا الاسم</b>جرّب كلمة أخرى، أو اختر قسمًا مختلفًا.</div>';
-      countEl.textContent = "لا نتائج";
-      return;
+    if(!list.length){
+      var e = document.createElement("div");
+      e.className = "empty";
+      e.innerHTML = '<b>Nothing on the menu matches that.</b>Try a shorter word, or pick a section above.';
+      grid.appendChild(e);
+    } else {
+      var frag = document.createDocumentFragment();
+      list.forEach(function(d, i){ frag.appendChild(card(d, i)); });
+      grid.appendChild(frag);
     }
-    var frag = document.createDocumentFragment();
-    shown.forEach(function(d, i){ frag.appendChild(card(d, i)); });
-    grid.appendChild(frag);
-    countEl.innerHTML = countText(shown.length);
-  }
-
-  function countText(n){
-    if(n === 1) return '<b>طبق واحد</b> في القائمة';
-    if(n === 2) return '<b>طبقان</b> في القائمة';
-    if(n >= 3 && n <= 10) return '<b>' + n + '</b> أطباق في القائمة';
-    return '<b>' + n + '</b> طبقًا في القائمة';
+    countEl.innerHTML = '<b>' + plural(list.length) + '</b> on the menu';
   }
 
   function buildChips(){
-    CATS.forEach(function(c){
+    SECTIONS.forEach(function(s){
       var b = document.createElement("button");
-      b.type = "button";
       b.className = "chip";
-      b.textContent = c.name;
-      b.setAttribute("aria-pressed", String(c.id === state.cat));
+      b.type = "button";
+      b.textContent = s[1];
+      b.setAttribute("aria-pressed", s[0] === state.cat ? "true" : "false");
       b.addEventListener("click", function(){
-        state.cat = c.id;
-        Array.prototype.forEach.call(chips.children, function(x){
-          x.setAttribute("aria-pressed", String(x === b));
-        });
+        state.cat = s[0];
+        [].forEach.call(chipsEl.children, function(c){ c.setAttribute("aria-pressed", "false"); });
+        b.setAttribute("aria-pressed", "true");
         render();
       });
-      chips.appendChild(b);
+      chipsEl.appendChild(b);
     });
   }
 
-  q.addEventListener("input", function(){
-    state.query = q.value;
-    clearBtn.classList.toggle("show", q.value.length > 0);
-    render();
-  });
-  clearBtn.addEventListener("click", function(){
-    q.value = ""; state.query = "";
-    clearBtn.classList.remove("show");
-    q.focus();
-    render();
+  var t;
+  input.addEventListener("input", function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      state.q = input.value.trim().toLowerCase();
+      render();
+    }, 90);
   });
 
   buildChips();
